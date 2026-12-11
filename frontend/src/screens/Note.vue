@@ -1,10 +1,11 @@
 <script setup>
-import { ref, reactive, computed, nextTick } from "vue";
+import { ref, reactive, computed, nextTick, watch } from "vue";
+import { useRoute } from "vue-router";
 import { Button, Card, Textarea, Label, Empty } from "@/lib/ui";
 import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
-import { addNote } from "@/lib/notes";
+import { addNote, getNote, updateNote } from "@/lib/notes";
 
 const {
   IconCheck,
@@ -16,6 +17,7 @@ const {
   IconCheckCircle,
 } = Icons;
 const navigate = useNavigate();
+const route = useRoute();
 
 const INITIAL_TEXT = `Bike service, Rosenthal Cycles
 Dropped the Pinarello off on Tuesday 9 Dec. Bent derailleur hanger, new chain and cassette.
@@ -31,6 +33,7 @@ const ease =
   "transition duration-100 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none";
 
 const note = reactive({ text: INITIAL_TEXT, savedAt: "10 Dec 2026 at 18:24" });
+const noteId = ref(null);
 const draft = ref("");
 const mode = ref("read"); // read | edit
 const isNew = ref(false);
@@ -53,12 +56,43 @@ const words = computed(() => source.value.trim().split(/\s+/).filter(Boolean).le
 const chars = computed(() => draft.value.length);
 const dirty = computed(() => mode.value === "edit" && draft.value !== note.text);
 
-function stamp() {
-  const d = new Date();
+function formatSavedAt(iso) {
+  const d = new Date(iso);
   const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   return `${day} at ${time}`;
 }
+
+function stamp() {
+  return formatSavedAt(new Date().toISOString());
+}
+
+// Opening the screen for a particular note (AC-004): the id travels in the route's query,
+// set by the notes list when a row is opened. Loading it here, rather than once on mount,
+// also picks up a later id if the router reuses this component instance for another note.
+watch(
+  () => route.query.id,
+  (value) => {
+    const id = typeof value === "string" ? value : null;
+    if (!id) return;
+    const existing = getNote(id);
+    confirming.value = false;
+    savedFlash.value = false;
+    fieldError.value = "";
+    if (existing) {
+      noteId.value = id;
+      note.text = existing.text;
+      note.savedAt = formatSavedAt(existing.updatedAt);
+      isNew.value = false;
+      mode.value = "read";
+      screenState.value = "ready";
+    } else {
+      noteId.value = id;
+      screenState.value = "error";
+    }
+  },
+  { immediate: true },
+);
 
 function startEdit() {
   draft.value = note.text;
@@ -103,8 +137,16 @@ function saveNote() {
     navigate("notes");
     return;
   }
-  note.text = draft.value;
-  note.savedAt = stamp();
+  if (noteId.value) {
+    const updated = updateNote(noteId.value, draft.value);
+    if (updated) {
+      note.text = updated.text;
+      note.savedAt = formatSavedAt(updated.updatedAt);
+    }
+  } else {
+    note.text = draft.value;
+    note.savedAt = stamp();
+  }
   fieldError.value = "";
   isNew.value = false;
   mode.value = "read";

@@ -5,6 +5,15 @@ import { beforeEach, describe, expect, it } from "vitest";
 import Note from "./Note.vue";
 import { notes as notesStore } from "@/lib/notes";
 
+async function mountNoteWithId(id: string) {
+  const router = createRouter({ history: createMemoryHistory(), routes });
+  await router.push({ path: "/note", query: { id } });
+  await router.isReady();
+  const wrapper = mount(Note, { global: { plugins: [router] } });
+  await flushPromises();
+  return { wrapper, router };
+}
+
 const routes: RouteRecordRaw[] = [
   { path: "/", component: { template: "<div />" } },
   { path: "/note", component: Note },
@@ -97,5 +106,33 @@ describe("Note", () => {
       "This note has no text yet, so there is nothing to save. Type a line, or leave to discard it.",
     );
     expect(notesStore.value).toHaveLength(0);
+  });
+
+  it("[AC-004] saves edited text and shows it the next time the note is opened", async () => {
+    notesStore.value = [
+      { id: "n1", text: "Original text, line one.", updatedAt: "2026-12-01T10:00:00.000Z" },
+    ];
+
+    const { wrapper } = await mountNoteWithId("n1");
+    expect(wrapper.text()).toContain("Original text, line one.");
+
+    const editButton = findByText(wrapper, "button", "Edit this note");
+    expect(editButton).toBeTruthy();
+    await editButton!.trigger("click");
+    await flushPromises();
+
+    const textarea = wrapper.find("#note-text");
+    await textarea.setValue("Updated text after the edit.");
+    await wrapper.find("form").trigger("submit.prevent");
+    await flushPromises();
+
+    expect(notesStore.value.find((n) => n.id === "n1")?.text).toBe("Updated text after the edit.");
+    expect(wrapper.text()).toContain("Updated text after the edit.");
+
+    // Opening the same note again (a fresh mount, as a real navigation would be) shows
+    // the text that was saved, not the text the note started with.
+    const { wrapper: reopened } = await mountNoteWithId("n1");
+    expect(reopened.text()).toContain("Updated text after the edit.");
+    expect(reopened.text()).not.toContain("Original text, line one.");
   });
 });

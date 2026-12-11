@@ -107,6 +107,29 @@ export function getNote(id: string): Note | undefined {
   return notes.value.find((candidate) => candidate.id === id);
 }
 
+/**
+ * Saves the edited text of an existing note (AC-004) and bumps its updatedAt to now, so
+ * the shared, reactive list -- already sorted newest-edit-first by every screen that reads
+ * it -- carries it to the top (AC-005). Refuses blank text the same way addNote does, and
+ * returns null when the id is not found so the caller can show "did not open".
+ */
+export function updateNote(id: string, text: string): Note | null {
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+  const index = notes.value.findIndex((candidate) => candidate.id === id);
+  if (index === -1) return null;
+  const updated: Note = {
+    ...notes.value[index],
+    text: trimmed,
+    updatedAt: new Date().toISOString(),
+  };
+  const next = [...notes.value];
+  next[index] = updated;
+  notes.value = next;
+  persist();
+  return updated;
+}
+
 export function removeNote(id: string): void {
   notes.value = notes.value.filter((candidate) => candidate.id !== id);
   persist();

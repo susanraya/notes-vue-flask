@@ -1,13 +1,22 @@
 <script setup>
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from "vue";
+import { useRouter } from "vue-router";
 import { Button, Input, Label, Empty } from "@/lib/ui";
 import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
-import { useNavigate } from "@/lib/navigate";
+import { useNavigate, toPath } from "@/lib/navigate";
 import { notes, removeNote } from "@/lib/notes";
 
 const { IconPlus, IconSearch, IconX, IconTrash, IconAlertCircle, IconCheckCircle } = Icons;
 const navigate = useNavigate();
+const router = useRouter();
+
+// Opening a note needs to carry which one (AC-004), so the most recently edited can move
+// to the top of this list on return (AC-005). `navigate()` only moves between screens by
+// slug; the id travels as a query param the Note screen reads.
+function openNote(note) {
+  router.push({ path: toPath("note"), query: { id: note.id } });
+}
 
 const NOW = new Date("2026-12-11T10:30:00");
 
@@ -279,7 +288,7 @@ const ease =
               class="min-w-0 flex-1 rounded-[12px] px-2.5 py-2.5 text-left"
               :class="[focusRing, ease, 'hover:bg-[color:var(--row)]']"
               :style="{ outlineColor: brand.primaryColor, '--row': tint }"
-              @click="navigate('note')"
+              @click="openNote(note)"
             >
               <span class="block truncate text-base font-medium">
                 <template v-for="(p, pi) in parts(titleOf(note))" :key="pi">
