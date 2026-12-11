@@ -29,7 +29,6 @@ def create_app() -> OpenAPI:
     # startup. Replace this with Alembic before anything holds data worth keeping.
     Base.metadata.create_all(bind=engine)
 
-
     @app.get("/health")
     def health() -> dict[str, object]:
         """Liveness probe, and the only view here that is not a stub."""
