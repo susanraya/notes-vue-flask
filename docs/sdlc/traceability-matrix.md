@@ -9,14 +9,14 @@ Built from recorded links, not written by a model: requirement key → plan item
 <!-- sdlc:auto:start matrix -->
 | Requirement | Epic | Title | Plan items | Sprint | Design | Code | Commits | Ticket | Test step | Tests | Result | AC tests | Deployed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| US-001 | EPIC-001 | Create a plain-text note | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-002 | EPIC-001 | Edit an existing note | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-003 | EPIC-002 | View all notes as a flat list | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-004 | EPIC-002 | View a single note | — | — | — | — | — | not started | not run | 0 | No tests | 0/1 tested · 0/1 passing | — |
-| US-005 | EPIC-003 | Delete a note | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-006 | EPIC-004 | Search notes by their text | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-007 | EPIC-005 | Persist notes locally in the browser | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-008 | EPIC-005 | Understand that local notes can be lost | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-009 | EPIC-006 | Use the app on desktop and mobile browsers | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-010 | EPIC-006 | Use the app without login or payment | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-001 | EPIC-001 | Create a plain-text note | US-001 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-002 | EPIC-001 | Edit an existing note | US-002 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-003 | EPIC-002 | View all notes as a flat list | US-003 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-004 | EPIC-002 | View a single note | US-004 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/1 tested · 0/1 passing | — |
+| US-005 | EPIC-003 | Delete a note | US-005 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-006 | EPIC-004 | Search notes by their text | US-006 | 2 | spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-007 | EPIC-005 | Persist notes locally in the browser | US-007 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-008 | EPIC-005 | Understand that local notes can be lost | US-008 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-009 | EPIC-006 | Use the app on desktop and mobile browsers | US-009 | 2 | spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-010 | EPIC-006 | Use the app without login or payment | US-010 | 1 | spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
 <!-- sdlc:auto:end matrix -->
